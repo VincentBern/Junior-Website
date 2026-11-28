@@ -97,6 +97,27 @@
     track("exp_h1_vue", { h1: variant });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyHome);
-  else applyHome();
+  // The waitlist page is also where the Instagram and TikTok bio links land
+  // (ig/, tt/). Once the diagnostic is public, it forwards to the diagnostic,
+  // keeping the tracking parameters, except for visitors the H1 test put in
+  // the "attente" arm, who are meant to see the waitlist.
+  function onWaitlist(){
+    if (!document.getElementById("wl-form") || variant === "attente") return;
+    function go(){ location.replace("diagnostic.html" + location.search + location.hash); }
+    if (DIAGNOSTIC_OPEN || load(OPEN_KEY) === "1") { go(); return; }
+    try {
+      fetch(API_BASE + "/diagnostics/access")
+        .then(function(res){ return res.ok ? res.json() : null; })
+        .then(function(data){
+          if (!data || typeof data.public !== "boolean") return;
+          save(OPEN_KEY, data.public ? "1" : "0");
+          if (data.public) go();
+        })
+        .catch(function(){});
+    } catch (e) {}
+  }
+
+  function start(){ applyHome(); onWaitlist(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

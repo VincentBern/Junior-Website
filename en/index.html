@@ -143,6 +143,29 @@ a{color:inherit}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);max-width:180px}
 .band{padding:clamp(4.5rem,9vw,8rem) 0;border-top:1px solid var(--line)}
 
+/* ---------- free diagnostic notice + phone bar ---------- */
+/* Both carry data-h1-cta: assets/experiments.js swaps them between the waitlist and the diagnostic. */
+.notice{
+  display:block;background:var(--blueprint);color:var(--sheet);text-align:center;text-decoration:none;
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.06em;line-height:1.5;
+  padding:.7rem 1.2rem;
+}
+.notice:hover{background:var(--blueprint-deep);text-decoration:underline}
+.cta-bar{display:none}
+@media (max-width:560px){
+  .cta-bar{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .25s ease;
+  }
+  .cta-bar.is-on{transform:none}
+  .cta-bar .btn{display:block;text-align:center}
+  body{padding-bottom:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){.cta-bar{transition:none}}
+
 /* ---------- header ---------- */
 .masthead{
   position:sticky;top:0;z-index:20;
@@ -636,6 +659,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 </head>
 <body>
 
+<a class="notice" href="diagnostic.html" data-h1-cta="bandeau" data-h1-attente="The free diagnostic opens soon. Join the waitlist →">The free diagnostic is open: 25 to 55 questions, a report within minutes. Start my diagnostic →</a>
+
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -646,7 +671,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
     <nav>
       <a class="lang" href="#suivi">PROGRESS</a>
       <a class="lang" href="../fr/index.html" onclick="try{localStorage.setItem('junior_lang','fr')}catch(e){}">FR</a>
-      <a class="btn btn--sm" href="diagnostic.html" data-h1-cta="entete" data-h1-attente="Notify me when it opens →">Start my diagnostic →</a>
+      <a class="btn btn--sm" href="diagnostic.html" data-h1-cta="entete" data-h1-attente="Free diagnostic: join the list →">Start my diagnostic →</a>
     </nav>
   </div>
 </header>
@@ -661,7 +686,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
         <h1>The advisor you'd hire if you could afford one.</h1>
         <p class="lede">Strategy and commercialization, every day, inside the <b>Claude, Copilot or ChatGPT you already use</b>. Nothing to install. Your files in your Drive or your OneDrive. Nothing to lose if you stop.</p>
         <div class="hero-actions">
-          <a class="btn" href="diagnostic.html" data-h1-cta="accueil" data-h1-attente="Notify me when it opens →">Start my diagnostic →</a>
+          <a class="btn" href="diagnostic.html" data-h1-cta="accueil" data-h1-attente="Free diagnostic: join the list →">Start my diagnostic →</a>
           <a class="btn btn--ghost" href="#wiring">See what's inside</a>
         </div>
       </div>
@@ -1123,7 +1148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
         <span class="closer-mark-dot closer-mark-dot--accent"></span>
       </div>
       <h2>Stop whenever you want.<br>The plans stay yours.</h2>
-      <a class="btn" href="diagnostic.html" data-h1-cta="fin" data-h1-attente="Notify me when it opens →">Start my diagnostic →</a>
+      <a class="btn" href="diagnostic.html" data-h1-cta="fin" data-h1-attente="Free diagnostic: join the list →">Start my diagnostic →</a>
     </div>
   </section>
 
@@ -1139,6 +1164,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
     <span>Founded by Luc Goudreault (<a href="https://www.lucgoudreault.com/en/">lucgoudreault.com</a>, <a href="https://www.linkedin.com/in/luc-goudreault/">LinkedIn</a>) and Vincent Bernard</span>
   </div>
 </footer>
+
+<div class="cta-bar" id="cta-bar" aria-label="Free diagnostic sign-up" aria-hidden="true">
+  <a class="btn" href="diagnostic.html" tabindex="-1" data-h1-cta="barre" data-h1-attente="Free diagnostic: join the list →">Start my diagnostic →</a>
+</div>
+
+<script>
+/* Phone bar: shows once the hero's button has scrolled out of view, hides again at the closing button. */
+(function(){
+  var bar = document.getElementById("cta-bar");
+  var hero = document.querySelector('.hero-actions');
+  var closer = document.querySelector('.closer .btn');
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  var heroSeen = true, closerSeen = false;
+  function update(){
+    var on = !heroSeen && !closerSeen;
+    bar.classList.toggle("is-on", on);
+    bar.setAttribute("aria-hidden", on ? "false" : "true");
+    var link = bar.querySelector("a");
+    if (on) link.removeAttribute("tabindex"); else link.setAttribute("tabindex", "-1");
+  }
+  new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (e.target === hero) heroSeen = e.isIntersecting; else closerSeen = e.isIntersecting;
+  }); update(); }).observe(hero);
+  if (closer) new IntersectionObserver(function(es){ closerSeen = es[0].isIntersecting; update(); }).observe(closer);
+  update();
+})();
+</script>
 
 <script>
 const io = new IntersectionObserver((entries)=>{
