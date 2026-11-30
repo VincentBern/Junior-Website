@@ -89,6 +89,6 @@ She first sets a goal for new customers this year, then works back up the chain.
 - Among the numbers you track, which ones move before revenue?
 - For each indicator, who is accountable for it, and when do you look at it?
 
-## The canevas behind it
+## The canvas behind it
 
-This is the job of the Sales dashboard canevas, one of the 11 tools in Junior's Commercialization suite. Junior fills it in with you, from your goal and your real deals, then keeps it up to date when your goal or the way you sell changes.
+This is the job of the Sales dashboard canvas, one of the 11 tools in Junior's Commercialization suite. Junior fills it in with you, from your goal and your real deals, then keeps it up to date when your goal or the way you sell changes.
