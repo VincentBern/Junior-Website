@@ -5,10 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Junior</title>
-<!-- Short link for the Instagram bio: junior.coach/ig shows clean on the profile, and the tracking
-     parameters ride along to the home page (index.html keeps them through its language redirect). -->
-<script>location.replace("/?utm_source=instagram&utm_medium=social&utm_campaign=notoriete-2026&utm_content=bio" + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=notoriete-2026&amp;utm_content=bio"></noscript>
+<!-- Short link for the Instagram bio: junior.coach/ig shows clean on the profile. Our posts say
+     "waitlist: link in bio", so it goes straight to the waitlist form, in the visitor's language
+     (same rule as /index.html). Once the diagnostic is public, the waitlist page forwards to the
+     diagnostic by itself (assets/experiments.js), so this file does not change on opening day. -->
+<script>
+(function(){
+  var lang = "fr";
+  try {
+    var saved = localStorage.getItem("junior_lang");
+    if (saved === "fr" || saved === "en") lang = saved;
+    else if (navigator.language && navigator.language.slice(0, 2).toLowerCase() !== "fr") lang = "en";
+  } catch (e) {}
+  location.replace("/" + lang + "/waitlist.html?utm_source=instagram&utm_medium=social&utm_campaign=notoriete-2026&utm_content=bio" + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/fr/waitlist.html?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=notoriete-2026&amp;utm_content=bio"></noscript>
 </head>
 <body></body>
 </html>
