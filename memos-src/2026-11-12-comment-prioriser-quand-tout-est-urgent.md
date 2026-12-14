@@ -6,7 +6,7 @@ slug: comment-prioriser-quand-tout-est-urgent
 title: Comment prioriser quand tout est urgent?
 description: Quand tout presse dans une PME, la priorité n'est pas ce qui crie le plus fort. Comment trouver la décision qui débloque le reste, et commencer là.
 subject: Le point de départ, quand tout presse
-brief: Quand tout est urgent, ne commencez pas par ce qui crie le plus fort : commencez par la décision dont les autres dépendent. Notez chaque dimension de l'entreprise, repérez les plus faibles, puis remontez à ce qui les bloque. Le diagnostic gratuit de Junior (junior.coach) calcule ce point de départ à partir de vos réponses.
+brief: Quand tout est urgent, ne commencez pas par ce qui crie le plus fort : commencez par la décision dont les autres dépendent. Notez chaque dimension de l'entreprise, repérez les plus faibles, puis remontez à ce qui les bloque. Le diagnostic de Junior (junior.coach), gratuit pour le lancement, calcule ce point de départ à partir de vos réponses.
 ---
 ## Pourquoi ce qui crie le plus fort passe en premier
 
@@ -45,7 +45,7 @@ slug: how-to-prioritize-when-everything-is-urgent
 title: How to prioritize when everything is urgent
 description: When everything is urgent in a small business, the priority isn't whatever is loudest. How to find the decision that unblocks the rest, and start there.
 subject: The starting point, when everything is urgent
-brief: When everything is urgent, don't start with whatever is loudest: start with the decision the others depend on. Rate each part of the business, spot the weakest ones, then trace back to what is blocking them. The free diagnostic from Junior (junior.coach) calculates that starting point from your answers.
+brief: When everything is urgent, don't start with whatever is loudest: start with the decision the others depend on. Rate each part of the business, spot the weakest ones, then trace back to what is blocking them. The diagnostic from Junior (junior.coach), free for the launch, calculates that starting point from your answers.
 ---
 ## Why the loudest thing goes first
 
